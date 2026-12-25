@@ -22,11 +22,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .chip.skill.on{background:var(--teal);border-color:var(--teal)}
 .search{display:block;width:min(520px,100%);margin:14px auto 4px;padding:13px 18px;border:2px solid #a7f3d0;border-radius:16px;font-size:18px;font-family:inherit;text-align:center}
 .count{text-align:center;color:#6b7280;margin:10px 0 16px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(20,83,45,.10);cursor:pointer;border-top:8px solid var(--teal);transition:transform .15s}
-.card:hover{transform:translateY(-4px)}
-.card h3{font-size:21px;line-height:1.6;color:var(--ink);margin:10px 0 6px}
-.card .unit{color:#6b7280;font-size:14px}
+.grid{display:flex;flex-direction:column;gap:10px;max-width:860px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:0;box-shadow:0 4px 14px rgba(20,83,45,.10);cursor:pointer;display:flex;align-items:stretch;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .num{color:#fff;font-weight:900;font-size:20px;min-width:56px;display:flex;align-items:center;justify-content:center;padding:12px 6px}
+.card .cbody{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.card h3{font-size:clamp(16px,2.2vw,19px);line-height:1.55;color:var(--ink);font-weight:700}
+.card .unit{color:#6b7280;font-size:13px;margin-top:2px}
 .badge{display:inline-block;color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
 .b-الظاهرة{background:var(--red)} .b-الصنف{background:var(--teal)} .b-الوظيفة{background:var(--blue)} .b-الأسلوب{background:var(--purple)}
 #crumbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
@@ -147,6 +149,7 @@ const skills=['الظاهرة الإملائية','الصنف اللغوي','ا�
 let fGrade=0,fSem=0,fSkill='',query='';
 let lesson=null,cur=0,slides=[];
 
+function arNum(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>')}
 // فصل الإجابة المخفية (الإجابة: ...) مع مراعاة الأقواس المتداخلة
@@ -179,7 +182,7 @@ function renderPicker(){
   if(query){pk.innerHTML='';return}
   const gcolors={4:'linear-gradient(135deg,#14532d,#16a34a)',5:'linear-gradient(135deg,#0f766e,#14b8a6)',6:'linear-gradient(135deg,#b45309,#f59e0b)'};
   let html=`<div class="pickTitle">اختر الصف</div><div class="gradeRow">`+
-    [4,5,6].map(g=>`<button class="gradePick ${fGrade===g?'sel':''}" style="background:${gcolors[g]}" onclick="setGrade(${g})">${gradeShort[g]}<small>${DATA.filter(l=>l.grade===g).length} درسًا</small></button>`).join('')+`</div>`;
+    [4,5,6].map(g=>`<button class="gradePick ${fGrade===g?'sel':''}" style="background:${gcolors[g]}" onclick="setGrade(${g})">${gradeShort[g]}<small>${arNum(DATA.filter(l=>l.grade===g).length)} درسًا</small></button>`).join('')+`</div>`;
   if(fGrade){
     const semColors={1:'#bbf7d0',2:'#fde68a'};
     html+=`<div class="subRow sem">`+
@@ -187,7 +190,7 @@ function renderPicker(){
   }
   if(fGrade&&fSem){
     html+=`<div class="subRow skill">`+
-      skills.map(s=>`<button class="subPick ${fSkill===s?'sel':''}" style="background:${skillColor(s)};color:#fff" onclick="setSkill('${s}')">${s}<small>${DATA.filter(l=>l.grade===fGrade&&l.sem===fSem&&l.skill===s).length} دروس</small></button>`).join('')+
+      skills.map(s=>`<button class="subPick ${fSkill===s?'sel':''}" style="background:${skillColor(s)};color:#fff" onclick="setSkill('${s}')">${s}<small>${arNum(DATA.filter(l=>l.grade===fGrade&&l.sem===fSem&&l.skill===s).length)} دروس</small></button>`).join('')+
       `<button class="subPick ${step===4&&!fSkill?'sel':''}" style="background:#e0e7ff" onclick="setSkill('')">كل المهارات</button></div>`;
   }
   if(step===4)html+=`<div class="pickTitle">اختر الدرس</div>`;
@@ -198,12 +201,11 @@ function render(){
   const showLessons=query||step===4;
   const list=showLessons?DATA.map((l,i)=>({...l,i})).filter(l=>
     (query?l.title.includes(query):(!fGrade||l.grade===fGrade)&&(!fSem||l.sem===fSem)&&(!fSkill||l.skill===fSkill))):[];
-  document.getElementById('count').textContent=showLessons?`عدد الدروس المعروضة: ${list.length}`:'';
-  document.getElementById('grid').innerHTML=list.map(l=>`
-    <div class="card" style="border-top-color:${skillColor(l.skill)}" onclick="openLesson(${l.i})">
-      <span class="badge" style="background:${skillColor(l.skill)}">${l.skill}</span>
-      <h3>${esc(l.title)}</h3>
-      <div class="unit">${gradeNames[l.grade]} — ${semNames[l.sem]} — وحدة: ${esc(l.unit)}</div>
+  document.getElementById('count').textContent=showLessons?`عدد الدروس المعروضة: ${arNum(list.length)}`:'';
+  document.getElementById('grid').innerHTML=list.map((l,idx)=>`
+    <div class="card" onclick="openLesson(${l.i})">
+      <div class="num" style="background:${skillColor(l.skill)}">${arNum(idx+1)}</div>
+      <div class="cbody"><h3>${esc(l.title)}</h3>${query?`<div class="unit">${gradeNames[l.grade]} — ${semNames[l.sem]} — ${l.skill}</div>`:''}</div>
     </div>`).join('')||(showLessons?'<p class="count">لا توجد دروس مطابقة</p>':'');
 }
 function skillColor(s){return {'الظاهرة الإملائية':'#dc2626','الصنف اللغوي':'#0f766e','الوظيفة النحوية':'#2563eb','الأسلوب اللغوي':'#7c3aed'}[s]||'#14532d'}
