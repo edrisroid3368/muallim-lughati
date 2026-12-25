@@ -86,7 +86,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:14p
 <body>
 <header>
   <div class="logo" onclick="goHome()">📚 معلم لغتي<small>مهارات لغتي الجميلة — الرابع والخامس والسادس</small></div>
-  <button class="hbtn" onclick="toggleFull()">⛶ شاشة كاملة</button>
+  <button class="hbtn" id="homeBtn" onclick="goHome()" style="display:none">🏠 الرئيسية</button>
 </header>
 
 <div id="home" class="wrap">
@@ -195,6 +195,8 @@ function openLesson(i){
   });
   document.getElementById('home').style.display='none';
   document.getElementById('present').style.display='flex';
+  document.getElementById('homeBtn').style.display='block';
+  history.pushState({lesson:true},'');
   const dots=document.getElementById('dots');dots.innerHTML='';
   slides.forEach((_,j)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>go(j);dots.appendChild(d)});
   go(0);window.scrollTo(0,0);
@@ -217,9 +219,10 @@ function move(d){
 function goHome(){
   document.getElementById('present').style.display='none';
   document.getElementById('home').style.display='block';
+  document.getElementById('homeBtn').style.display='none';
   lesson=null;window.scrollTo(0,0);
 }
-function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+window.addEventListener('popstate',()=>{if(lesson)goHome()});
 document.addEventListener('keydown',e=>{
   if(!lesson)return;
   if(e.key==='ArrowLeft')move(1);
