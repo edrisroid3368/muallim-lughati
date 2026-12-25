@@ -8,4 +8,4 @@
 
 ## الاستخدام
 
-افتح ملف `index.html` في المتصفح، أو فعّل GitHub Pages من إعدادات المستودع ليصبح للتطبيق رابط مباشر للمشاركة.
+رابط التطبيق المباشر: https://edrisroid3368.github.io/muallim-lughati/
