@@ -54,8 +54,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 #present{display:none;min-height:calc(100vh - 76px);flex-direction:column}
 #progressWrap{height:10px;background:#d1fae5}
 #progress{height:100%;background:linear-gradient(90deg,var(--amber),#f97316);transition:width .4s}
-.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:22px}
-.slide{width:min(1100px,100%);background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(20,83,45,.16);padding:clamp(24px,4.5vw,54px);text-align:center;animation:fade .4s;max-height:calc(100vh - 230px);overflow-y:auto}
+.stage{display:flex;align-items:flex-start;justify-content:center;padding:18px 22px 6px}
+.slide{width:min(1100px,100%);background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(20,83,45,.16);padding:clamp(24px,4.5vw,54px);text-align:center;animation:fade .4s;max-height:calc(100vh - 310px);overflow-y:auto}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .tag{display:inline-block;background:#dcfce7;color:var(--green);font-weight:700;border-radius:999px;padding:6px 20px;font-size:clamp(15px,2vw,20px);margin-bottom:16px}
 .slide h1{font-size:clamp(32px,6vw,62px);color:var(--green);line-height:1.4}
@@ -68,7 +68,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .answer{display:none;margin-top:12px;background:#dcfce7;border-radius:14px;padding:12px 16px;font-weight:700;color:var(--green);font-size:.92em}
 .answer.show{display:block;animation:fade .35s}
 .reveal{background:var(--amber);color:#fff;border:none;border-radius:14px;padding:11px 28px;font-size:clamp(16px,2.1vw,21px);font-weight:700;cursor:pointer;font-family:inherit;margin-top:12px}
-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:12px}
+footer{display:flex;align-items:center;justify-content:space-between;padding:8px 22px calc(64px + env(safe-area-inset-bottom));gap:12px}
 .nav{background:var(--green);color:#fff;border:none;border-radius:16px;padding:15px 36px;font-size:clamp(17px,2.3vw,23px);font-weight:800;cursor:pointer;font-family:inherit;min-width:140px}
 .nav:disabled{background:#9ca3af;cursor:default}
 .nav.next{background:linear-gradient(90deg,var(--teal),var(--green))}
@@ -77,9 +77,9 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:14p
 .dot.on{background:var(--amber);transform:scale(1.35)}
 .note{color:#6b7280;font-size:clamp(14px,1.8vw,18px);margin-top:14px}
 @media (orientation:landscape) and (max-height:620px){
-  header{padding:8px 18px}.stage{padding:12px}.slide{padding:20px 34px;max-height:calc(100vh - 185px)}
+  header{padding:8px 18px}.stage{padding:10px 12px 4px}.slide{padding:20px 34px;max-height:calc(100vh - 220px)}
   .slide h1{font-size:clamp(28px,7vh,50px)}.slide h2{font-size:clamp(23px,6vh,38px);margin-bottom:10px}
-  .body{font-size:clamp(17px,4.4vh,27px);line-height:1.7}footer{padding:9px 18px}.nav{padding:10px 28px}
+  .body{font-size:clamp(17px,4.4vh,27px);line-height:1.7}footer{padding:6px 18px calc(36px + env(safe-area-inset-bottom))}.nav{padding:10px 28px}
 }
 </style>
 </head>
@@ -99,7 +99,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:14p
   <input class="search" id="search" type="search" placeholder="🔍 أو ابحث باسم الدرس مباشرة...">
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
-<div style="text-align:center;color:#6b7280;font-size:13px;margin:26px 0 8px;line-height:1.9">فكرة التطبيق: <b>إدريس سيد</b><br>عمل تعليمي للمشاركة والفائدة، لا للكسب المادي</div>
+<div style="text-align:center;color:#6b7280;font-size:13px;margin:26px 0 8px;line-height:1.9">فكرة التطبيق: <b>إدريس سيد</b><br>ابتدائية صبيا الجديدة و صلهبة</div>
 </div>
 
 <div id="present">
