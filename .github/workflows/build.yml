@@ -1,0 +1,33 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, MainActivity.java, icon.b64, debug.keystore.b64, .github/workflows/build.yml]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: |
+          mkdir www && cp index.html www/
+          npm init -y
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+          npx cap init "معلم لغتي" com.idris.muallimlughati --web-dir www
+          npx cap add android
+          cp MainActivity.java android/app/src/main/java/com/idris/muallimlughati/
+          mkdir assets && base64 -d icon.b64 > assets/icon.png
+          npx -y @capacitor/assets@3 generate --android
+          mkdir -p ~/.android && base64 -d debug.keystore.b64 > ~/.android/debug.keystore
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: muallim-lughati-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
